@@ -95,7 +95,7 @@ export default function InvestigationsQueue() {
                       href={`/investigations/${incident.id}`}
                       className="text-xs bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground px-3 py-1.5 rounded-md transition-colors inline-block"
                     >
-                      Investigate
+                      Open Investigation
                     </Link>
                   </td>
                 </tr>

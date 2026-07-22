@@ -78,11 +78,28 @@ MOCK_GRAPH_NODES = [
     GraphNode(id="DB-BILLING-01", label="Billing DB Server", type="Server", compromised=False),
 ]
 
+# Generate healthy background nodes for the Digital Twin
+for i in range(1, 26):
+    node_type = "Device" if i % 3 != 0 else "Server"
+    label = f"HR-WS-{12+i}" if node_type == "Device" else f"APP-SRV-{i}"
+    MOCK_GRAPH_NODES.append(GraphNode(id=f"Node-{i}", label=label, type=node_type, compromised=False))
+
 MOCK_GRAPH_EDGES = [
     GraphEdge(source="ThreatActor", target="HR-WS-12", label="Initial Access (Phishing)"),
     GraphEdge(source="HR-WS-12", target="User-Jane", label="Credential Theft"),
     GraphEdge(source="User-Jane", target="DB-BILLING-01", label="Attempted Lateral Movement (RPC)"),
 ]
+
+# Connect healthy nodes randomly to create a realistic topology
+import random
+random.seed(42) # For deterministic layout
+for i in range(1, 26):
+    r = random.randint(1, 25)
+    target = f"Node-{r}" if i != r else "DB-BILLING-01"
+    # Connect some to the main DB to show it's a central server
+    if random.random() > 0.7:
+        target = "DB-BILLING-01"
+    MOCK_GRAPH_EDGES.append(GraphEdge(source=f"Node-{i}", target=target, label="Normal Traffic"))
 
 MOCK_VULNERABILITIES = [
     Vulnerability(

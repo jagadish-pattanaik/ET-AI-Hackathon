@@ -20,7 +20,7 @@ export default function Sidebar() {
     { name: "Executive Overview", href: "/executive", icon: LayoutDashboard },
     { name: "Live SOC", href: "/", icon: ShieldAlert },
     { name: "Investigations", href: "/investigations", icon: Search },
-    { name: "Threat Intel", href: "/threat-intel", icon: Radar },
+    { name: "Threat Intelligence", href: "/threat-intel", icon: Radar },
     { name: "Digital Twin", href: "/digital-twin", icon: Network },
     { name: "Vulnerabilities", href: "/vulnerabilities", icon: Activity },
     { name: "Reports", href: "/reports", icon: FileText },

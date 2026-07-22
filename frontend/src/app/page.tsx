@@ -169,7 +169,7 @@ export default function SOCDashboard() {
                     href={`/investigations/${incident.id}`}
                     className="text-xs bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground px-3 py-1.5 rounded-md transition-colors"
                   >
-                    Investigate
+                    Open Investigation
                   </Link>
                 </div>
               </div>
